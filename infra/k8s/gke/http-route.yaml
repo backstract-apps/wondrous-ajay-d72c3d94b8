@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: wondrous-ajay-d72c3d94b8-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /us-east-1-backstractelb-8b0586-coll-5e18873a74cc43c4b3e1ea43ba1ebc53
+      backendRefs:
+        - name: wondrous-ajay-d72c3d94b8-srv
+          port: 80

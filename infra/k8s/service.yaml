@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wondrous-ajay-d72c3d94b8-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: wondrous-ajay-d72c3d94b8
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
